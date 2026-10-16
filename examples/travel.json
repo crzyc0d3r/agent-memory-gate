@@ -1,0 +1,20 @@
+{
+  "demo_now": "2030-04-01T12:00:00Z",
+  "context": {
+    "user_id": "demo-user", "trip_id": "trip-alpha", "session_id": "session-one",
+    "trip_ends_at": "2030-04-03T18:00:00Z", "session_ends_at": "2030-04-01T13:00:00Z"
+  },
+  "sources": [
+    {"source_id": "profile-statement", "user_id": "demo-user", "text": "I usually prefer an aisle seat.", "max_scope": "user"},
+    {"source_id": "trip-instruction", "user_id": "demo-user", "text": "For this flight, book a window seat.", "max_scope": "trip", "trip_id": "trip-alpha"},
+    {"source_id": "live-update", "user_id": "demo-user", "text": "The flight is delayed by 25 minutes.", "max_scope": "session", "trip_id": "trip-alpha", "session_id": "session-one"}
+  ],
+  "candidates": [
+    {"candidate_id": "seat-preference", "fact": "Usually prefers an aisle seat.", "source_id": "profile-statement", "evidence": "I usually prefer an aisle seat.", "decision": {"scope": "user", "support_probability": 0.99, "scope_probability": 0.98, "reuse_risk_probability": 0.05}},
+    {"candidate_id": "trip-seat", "fact": "Book a window seat for this flight.", "source_id": "trip-instruction", "evidence": "For this flight, book a window seat.", "decision": {"scope": "trip", "support_probability": 0.99, "scope_probability": 0.99, "reuse_risk_probability": 0.05}},
+    {"candidate_id": "flight-delay", "fact": "Current flight is delayed by 25 minutes.", "source_id": "live-update", "evidence": "The flight is delayed by 25 minutes.", "decision": {"scope": "session", "support_probability": 0.99, "scope_probability": 0.97, "reuse_risk_probability": 0.05}},
+    {"candidate_id": "bad-generalization", "fact": "Always prefers a window seat.", "source_id": "trip-instruction", "evidence": "For this flight, book a window seat.", "decision": {"scope": "user", "support_probability": 0.99, "scope_probability": 0.99, "reuse_risk_probability": 0.01}},
+    {"candidate_id": "invented-fact", "fact": "Wants a first-class upgrade.", "source_id": "profile-statement", "evidence": "Please upgrade me to first class.", "decision": {"scope": "user", "support_probability": 0.99, "scope_probability": 0.99, "reuse_risk_probability": 0.01}},
+    {"candidate_id": "missing-signal", "fact": "Usually prefers an aisle seat.", "source_id": "profile-statement", "evidence": "I usually prefer an aisle seat.", "decision": {"scope": "user", "support_probability": 0.99, "scope_probability": 0.99}}
+  ]
+}
