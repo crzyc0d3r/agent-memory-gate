@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="774" height="765" viewBox="0 0 774 765" role="img" aria-labelledby="title description">
+  <title id="title">Agent Memory Gate · Architecture and data flow</title>
+  <desc id="description">Trusted sources and scope envelopes → Evidence and ownership checks. Candidate and typed decision → Evidence and ownership checks. Evidence and ownership checks → Policy passes. Policy passes → Explicit rejection reason (No). Policy passes → Scoped SQLite memory (Yes). Scoped SQLite memory → Owner and expiry filtered recall. Owner and expiry filtered recall → Optional Graphiti ingestion.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-filter" class="glyph"><path d="M4 7h40L29 25v13l-10 5V25ZM12 16h24"/></g>
+    <g id="i-graph" class="glyph"><path d="m12 13 13 11-14 12m14-12 11-15M25 24l12 11"/><circle cx="10" cy="11" r="6"/><circle cx="25" cy="24" r="6"/><circle cx="38" cy="8" r="5"/><circle cx="9" cy="38" r="5"/><circle cx="39" cy="37" r="6"/></g>
+    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+    <g id="i-split" class="glyph"><path d="M5 24h9q9 0 11-8t11-7h7l-6-6m6 6-6 6M14 24q9 0 11 8t11 7h7l-6-6m6 6-6 6"/></g>
+  </defs>
+  <rect x="1" y="1" width="772" height="763" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M200.46,76.3 C215.68,88.26 232.72,101.65 248.63,114.15" class="edge-bg"/><path d="M200.46,76.3 C215.68,88.26 232.72,101.65 248.63,114.15" class="edge"/><polygon class="arrow" points="250.46,111 256.34,120.2 246.01,116.67"/></g>
+    <g class="gray"><path d="M413.54,76.3 C398.32,88.26 381.28,101.65 365.37,114.15" class="edge-bg"/><path d="M413.54,76.3 C398.32,88.26 381.28,101.65 365.37,114.15" class="edge"/><polygon class="arrow" points="367.99,116.67 357.66,120.2 363.54,111"/></g>
+    <g class="gray"><path d="M307,199.35 C307,209.56 307,220.76 307,231.45" class="edge-bg"/><path d="M307,199.35 C307,209.56 307,220.76 307,231.45" class="edge"/><polygon class="arrow" points="310.61,231.34 307,241.64 303.4,231.34"/></g>
+    <g class="red"><path d="M297.46,314.3 C291.58,334.81 283.95,361.43 277.46,384.06" class="edge-bg"/><path d="M297.46,314.3 C291.58,334.81 283.95,361.43 277.46,384.06" class="edge"/><polygon class="arrow" points="280.98,384.86 274.68,393.77 274.05,382.87"/></g>
+    <g class="green"><path d="M366.36,314.48 C406.36,337.04 459.33,366.91 501.63,390.76" class="edge-bg"/><path d="M366.36,314.48 C406.36,337.04 459.33,366.91 501.63,390.76" class="edge"/><polygon class="arrow" points="503.19,387.5 510.39,395.7 499.65,393.78"/></g>
+    <g class="gray"><path d="M573,466.22 C573,476.27 573,487.56 573,498.51" class="edge-bg"/><path d="M573,466.22 C573,476.27 573,487.56 573,498.51" class="edge"/><polygon class="arrow" points="576.61,498.35 573,508.65 569.4,498.35"/></g>
+    <g class="gray"><path d="M573,589.3 C573,599.53 573,610.81 573,621.69" class="edge-bg"/><path d="M573,589.3 C573,599.53 573,610.81 573,621.69" class="edge"/><polygon class="arrow" points="576.61,621.4 573,631.7 569.4,621.4"/></g>
+    <g class="ink"><rect class="node" x="0" y="0.01" width="306" height="76" rx="14"/><circle class="well" cx="31" cy="38.01" r="20"/><use xlink:href="#i-doc" transform="translate(17.8,24.81) scale(.55)"/><text x="174" y="32.51" class="main">Trusted sources and scope</text><text x="174" y="55.51" class="main">envelopes</text></g>
+    <g class="violet"><rect class="node" x="164" y="123.01" width="286" height="76" rx="14"/><circle class="well" cx="195" cy="161.01" r="20"/><use xlink:href="#i-shield" transform="translate(181.8,147.81) scale(.55)"/><text x="328" y="155.51" class="main">Evidence and ownership</text><text x="328" y="178.51" class="main">checks</text></g>
+    <g class="ink"><rect class="node" x="332.5" y="0.01" width="257" height="76" rx="14"/><circle class="well" cx="363.5" cy="38.01" r="20"/><use xlink:href="#i-doc" transform="translate(350.3,24.81) scale(.55)"/><text x="482" y="32.51" class="main">Candidate and typed</text><text x="482" y="55.51" class="main">decision</text></g>
+    <g class="amber"><rect class="node" x="212.5" y="246.01" width="189" height="68" rx="14"/><circle class="well" cx="243.5" cy="280.01" r="20"/><use xlink:href="#i-split" transform="translate(230.3,266.81) scale(.55)"/><text x="328" y="286.01" class="main">Policy passes</text></g>
+    <g class="green"><rect class="node" x="122.5" y="398.01" width="283" height="68" rx="14"/><circle class="well" cx="153.5" cy="432.01" r="20"/><use xlink:href="#i-check" transform="translate(140.3,418.81) scale(.55)"/><text x="285" y="438.01" class="main">Explicit rejection reason</text></g>
+    <g class="green"><rect class="node" x="433" y="398.01" width="280" height="68" rx="14"/><circle class="well" cx="464" cy="432.01" r="20"/><use xlink:href="#i-db" transform="translate(450.8,418.81) scale(.55)"/><text x="594" y="438.01" class="main">Scoped SQLite memory</text></g>
+    <g class="blue"><rect class="node" x="424" y="513.01" width="298" height="76" rx="14"/><circle class="well" cx="455" cy="551.01" r="20"/><use xlink:href="#i-filter" transform="translate(441.8,537.81) scale(.55)"/><text x="594" y="545.51" class="main">Owner and expiry filtered</text><text x="594" y="568.51" class="main">recall</text></g>
+    <g class="blue"><rect class="node" x="459.5" y="636.01" width="227" height="76" rx="14"/><circle class="well" cx="490.5" cy="674.01" r="20"/><use xlink:href="#i-graph" transform="translate(477.3,660.81) scale(.55)"/><text x="594" y="668.51" class="main">Optional Graphiti</text><text x="594" y="691.51" class="main">ingestion</text></g>
+    <g class="red"><rect class="pill" x="294.62" y="341.01" width="46" height="30" rx="10"/><text x="317.62" y="361.61" class="badge">No</text></g>
+    <g class="green"><rect class="pill" x="475.65" y="341.01" width="49" height="30" rx="10"/><text x="500.15" y="361.61" class="badge">Yes</text></g>
+  </g>
+</svg>

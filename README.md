@@ -35,16 +35,7 @@ The JSON structure is illustrated by `examples/travel.json`. `evaluate`, `recall
 
 ## Architecture
 
-```mermaid
-flowchart TD
-  A[Trusted sources and scope envelopes] --> C[Evidence and ownership checks]
-  B[Candidate and typed decision] --> C
-  C --> D{Policy passes}
-  D -->|No| E[Explicit rejection reason]
-  D -->|Yes| F[Scoped SQLite memory]
-  F --> G[Owner and expiry filtered recall]
-  G --> H[Optional Graphiti ingestion]
-```
+![Agent Memory Gate · Architecture and data flow](docs/architecture.svg)
 
 ## Policy and boundaries
 
@@ -83,7 +74,7 @@ Use a running Neo4j instance supported by the installed Graphiti release. All cr
 
 Only active user/trip memories are ingested. Session records stay local. Namespaces are hashes of structured user/scope/trip keys, and each episode retains source and expiration metadata. **Graphiti ingestion does not enforce automatic TTL.** A downstream reader must use authorized namespaces and consult the same local expiry policy before reusing remote facts. Existing remote episodes are not removed by local `purge`. This adapter supplies ingestion only, with no remote retrieval or deletion interface, and repeated exports may create additional episodes. The live integration was not executed; its call contract is covered by a fake-client test.
 
-## CODE MAP
+## Code map
 
 | File | Responsibility and connections |
 | --- | --- |
